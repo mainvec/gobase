@@ -1,0 +1,5 @@
+<gobase>
+    <change id="001">
+        <sql>CREATE TABLE test (id INT)</sql>
+    </change>
+</gobase>

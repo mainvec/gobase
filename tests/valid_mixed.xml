@@ -1,0 +1,19 @@
+<gobase changelogtable="mixed_migrations">
+    <change author="alice" id="001">
+        <comment>Initial schema</comment>
+        <sql>CREATE TABLE accounts (id INTEGER PRIMARY KEY, name VARCHAR(100))</sql>
+        <rollback>DROP TABLE accounts</rollback>
+    </change>
+    <change author="bob" id="002">
+        <comment>Add columns from file</comment>
+        <sqlFile path="migrations/add_columns.sql" rollback="migrations/drop_columns.sql"/>
+    </change>
+    <change author="charlie" id="003">
+        <comment>Transform data with runner</comment>
+        <runMigration runner="data-transformer"/>
+    </change>
+    <change author="alice" id="004" failOnError="false">
+        <comment>Optional index creation</comment>
+        <sql>CREATE INDEX idx_accounts_name ON accounts(name)</sql>
+    </change>
+</gobase>

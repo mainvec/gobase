@@ -1,0 +1,10 @@
+<gobase changelogtable="test_migrations">
+    <change author="dev" id="001">
+        <comment>Create schema from file</comment>
+        <sqlFile path="migrations/001_schema.sql" rollback="migrations/001_rollback.sql"/>
+    </change>
+    <change author="dev" id="002">
+        <comment>Add indexes from file</comment>
+        <sqlFile path="migrations/002_indexes.sql" rollback="migrations/002_rollback.sql"/>
+    </change>
+</gobase>

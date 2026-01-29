@@ -1,0 +1,8 @@
+<gobase>
+    <change id="001" author="dev">
+        <sql>CREATE TABLE test1 (id INT)</sql>
+    </change>
+    <change id="001" author="dev">
+        <sql>CREATE TABLE test2 (id INT)</sql>
+    </change>
+</gobase>

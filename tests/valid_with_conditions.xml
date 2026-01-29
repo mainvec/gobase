@@ -1,0 +1,22 @@
+<gobase>
+    <change author="dev" id="001">
+        <comment>Base table</comment>
+        <sql>CREATE TABLE products (id INTEGER PRIMARY KEY, name VARCHAR(100))</sql>
+        <rollback>DROP TABLE products</rollback>
+    </change>
+    <change author="dev" id="002">
+        <comment>Add table only if products exist</comment>
+        <cond>
+            <sql>SELECT 1 FROM products LIMIT 1</sql>
+        </cond>
+        <sql>CREATE TABLE product_reviews (id INTEGER PRIMARY KEY, product_id INTEGER)</sql>
+        <rollback>DROP TABLE product_reviews</rollback>
+    </change>
+    <change author="dev" id="003">
+        <comment>Run migration conditionally</comment>
+        <cond>
+            <sql>SELECT 1 FROM product_reviews WHERE id &gt; 100</sql>
+        </cond>
+        <runMigration runner="archive-old-reviews"/>
+    </change>
+</gobase>

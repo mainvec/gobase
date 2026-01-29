@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+    
+    <!-- Root element -->
+    <xs:element name="gobase">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="change" type="changeType" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="changelogtable" type="xs:string" default="gobase_dbchangelog"/>
+        </xs:complexType>
+    </xs:element>
+    
+    <!-- Change element definition -->
+    <xs:complexType name="changeType">
+        <xs:sequence>
+            <xs:element name="comment" type="xs:string" minOccurs="0"/>
+            <xs:element name="cond" type="condType" minOccurs="0"/>
+            <xs:choice>
+                <xs:element name="sql" type="xs:string"/>
+                <xs:element name="sqlFile" type="sqlFileType"/>
+                <xs:element name="runMigration" type="runMigrationType"/>
+            </xs:choice>
+            <xs:element name="rollback" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+        <xs:attribute name="author" type="xs:string" use="required"/>
+        <xs:attribute name="failOnError" type="xs:boolean" default="true"/>
+    </xs:complexType>
+    
+    <!-- Condition element definition -->
+    <xs:complexType name="condType">
+        <xs:sequence>
+            <xs:element name="sql" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- SQL file element definition -->
+    <xs:complexType name="sqlFileType">
+        <xs:attribute name="path" type="xs:string" use="required"/>
+        <xs:attribute name="rollback" type="xs:string"/>
+    </xs:complexType>
+    
+    <!-- Migration runner element definition -->
+    <xs:complexType name="runMigrationType">
+        <xs:attribute name="runner" type="xs:string" use="required"/>
+    </xs:complexType>
+    
+</xs:schema>

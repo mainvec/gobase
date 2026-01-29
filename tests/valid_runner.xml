@@ -1,0 +1,10 @@
+<gobase changelogtable="test_migrations">
+    <change author="dev" id="001">
+        <comment>Data transformation with runner</comment>
+        <runMigration runner="transform-user-data"/>
+    </change>
+    <change author="dev" id="002">
+        <comment>Complex migration logic</comment>
+        <runMigration runner="migrate-legacy-data"/>
+    </change>
+</gobase>

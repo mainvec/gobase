@@ -1,0 +1,29 @@
+<gobase changelogtable="gobase_dbchangelog">
+    <change author="hi" id="25012701">
+        <comment>Create users table</comment>
+        <sql>
+            CREATE TABLE users (
+                id INTEGER PRIMARY KEY,
+                email VARCHAR(255) NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        </sql>
+        <rollback>DROP TABLE users</rollback>
+    </change>
+    <change author="hi" id="25012702">
+        <comment>Create posts table</comment>
+        <cond>
+            <sql>SELECT 1 FROM users LIMIT 1</sql>
+        </cond>
+        <sql>
+            CREATE TABLE posts (
+                id INTEGER PRIMARY KEY,
+                user_id INTEGER NOT NULL,
+                title VARCHAR(255) NOT NULL,
+                content TEXT,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+            )
+        </sql>
+        <rollback>DROP TABLE posts</rollback>
+    </change>
+</gobase>

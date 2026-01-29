@@ -1,0 +1,5 @@
+<gobase>
+    <change id="001" author="dev">
+        <runMigration/>
+    </change>
+</gobase>

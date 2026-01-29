@@ -1,0 +1,6 @@
+<gobase>
+    <change id="001" author="dev">
+        <sql>CREATE TABLE test (id INT)</sql>
+        <runMigration runner="test-runner"/>
+    </change>
+</gobase>
