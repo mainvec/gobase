@@ -1,5 +1,8 @@
 # gobase
 
+[![CI](https://github.com/mainvec/gobase/actions/workflows/ci.yml/badge.svg)](https://github.com/mainvec/gobase/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/mainvec/gobase.svg)](https://pkg.go.dev/github.com/mainvec/gobase)
+
 A lightweight database migration library for Go, inspired by [Liquibase](https://www.liquibase.org/). Uses only the Go standard library.
 
 ## Features
